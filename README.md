@@ -108,16 +108,16 @@ Benchmarked using `bin/rng_image` (`cc -Wall -Wextra -O3`) on a MacBook Air (`ma
 
 | Run | Build / Variant | User Time | System Time | CPU | Wall Time | Exit Status |
 | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
-| 1 | Baseline `[e.g., before optimization/fix]` | `0.93s` | `0.01s` | 99% | `0.933s` | `zsh: abort` |
-| 2 | Baseline `[e.g., before optimization/fix]` | `0.93s` | `0.01s` | 99% | `0.933s` | `zsh: abort` |
-| 3 | Baseline `[e.g., before optimization/fix]` | `0.94s` | `0.01s` | 99% | `0.949s` | `zsh: abort` |
-| 4 | Recompiled (first run after build) | `0.15s` | `0.01s` | 42% | `1.103s` | Clean exit |
-| 5 | Recompiled (steady-state) | `0.14s` | `0.00s` | 99% | `0.450s` | Clean exit |
+| 1 | Optimized `[e.g., PCG32 / after fix]` | `0.14s` | `0.00s` | 98% | `0.149s` | Clean exit |
+| 2 | Optimized `[e.g., PCG32 / after fix]` | `0.15s` | `0.00s` | 98% | `0.155s` | Clean exit |
+| 3 | Optimized `[e.g., PCG32 / after fix]` | `0.15s` | `0.00s` | 98% | `0.155s` | Clean exit |
+| 4 | Baseline `[e.g., rand() / before fix]` (cold post-compile) | `0.91s` | `0.01s` | 48% | `1.888s` | `zsh: abort` |
+| 5 | Baseline `[e.g., rand() / before fix]` (steady-state) | `0.90s` | `0.01s` | 99% | `0.903s` | `zsh: abort` |
 
 ### Summary
 
-- **Speedup**: **~2.1× faster** in both user CPU time (`0.93s` → `0.44s`) and steady-state wall time (`0.933s` → `0.450s`), while eliminating the `zsh: abort` crash present in the baseline runs.
-- **Throughput (steady-state)**: **~149M iterations/sec** (**~298M RNG calls/sec**) including pixel mapping and PPM file output.
+- **Speedup**: **~5.9×–6.1× faster** in steady-state wall time (`0.903s` → `0.149s–0.155s`, avg `0.153s`) and **~6.1× faster** in user CPU time (`0.90s` → `0.147s` avg), while eliminating the `zsh: abort` crash present in the baseline runs.
+- **Throughput (steady-state avg)**: **~439M iterations/sec** (**~877M RNG calls/sec**, peaking at **~901M RNG calls/sec** at `0.149s`), including pixel mapping and PPM file output.
 
 ## License & Attribution
 
